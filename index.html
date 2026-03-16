@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Türk Musikisi Ritim Çalışma Alanı</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+        /* TEMALAR */
+        :root {
+            /* Açık (Gündüz) Tema */
+            --bg-body: #f4f1ea;
+            --bg-overlay: linear-gradient(rgba(244, 241, 234, 0.45), rgba(244, 241, 234, 0.45));
+            --card-bg: rgba(255, 255, 255, 0.96);
+            --card-border: rgba(0, 0, 0, 0.15);
+            --text-main: #1a202c;
+            --text-muted: #2d3748;
+            --primary: #2b6cb0;
+            /* Tok mavi - ciddi ve eğitimsel */
+            --primary-hover: #2c5282;
+            --secondary: #ed8936;
+            /* Sıcak turuncu / altın sarısı vurgu */
+            --danger: #e53e3e;
+            --danger-hover: #c53030;
+            --success: #38a169;
+            --success-hover: #2f855a;
+            --beat-first-color: #d53f8c;
+            --beat-rest-color: #3182ce;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+
+            /* GİRİŞ SAYFASI ÖZEL RENKLERİ (GÜNDÜZ) */
+            --hero-text: #ffffff;
+            --hero-subtext: rgba(255, 255, 255, 0.95);
+            --hero-btn-text: #0f172a;
+            --hero-btn-bg: rgba(255, 255, 255, 0.85);
+            --hero-btn-border: rgba(255, 255, 255, 0.95);
+            --hero-btn-hover: rgba(255, 255, 255, 1);
+
+            --btn-text: #ffffff;
+            --btn-inactive: #e2e8f0;
+            --btn-inactive-hover: #cbd5e1;
+            --btn-inactive-text: #4a5568;
+        }
+
+        [data-theme="dark"] {
+            /* Koyu (Gece) Tema */
+            --bg-body: #0f172a;
+            --bg-overlay: linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.65));
+            /* Koyu lacivert / antrasit overlay */
+            --card-bg: rgba(15, 23, 42, 0.92);
+            --card-border: rgba(255, 255, 255, 0.15);
+            --text-main: #ffffff;
+            --text-muted: #cbd5e1;
+            --primary: #3b82f6;
+            /* Açık mavi */
+            --primary-hover: #60a5fa;
+            --secondary: #fbbf24;
+            --danger: #ef4444;
+            --danger-hover: #f87171;
+            --success: #10b981;
+            --success-hover: #34d399;
+            --beat-first-color: #f43f5e;
+            --beat-rest-color: #38bdf8;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+
+            /* GİRİŞ SAYFASI ÖZEL RENKLERİ (GECE) */
+            --hero-text: #ffffff;
+            --hero-subtext: rgba(255, 255, 255, 0.85);
+            --hero-btn-text: #ffffff;
+            --hero-btn-bg: rgba(30, 41, 59, 0.75);
+            --hero-btn-border: rgba(255, 255, 255, 0.25);
+            --hero-btn-hover: rgba(30, 41, 59, 0.95);
+
+            --btn-text: #ffffff;
+            --btn-inactive: #334155;
+            --btn-inactive-hover: #475569;
+            --btn-inactive-text: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ---------------- GENEL STİLLER VE BUTONLAR ---------------- */
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1.2rem 2rem;
+            font-size: 1.15rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 1rem;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+            text-align: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--btn-text);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: var(--btn-text);
+        }
+
+        .btn-success:hover {
+            background: var(--success-hover);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: var(--btn-text);
+        }
+
+        .btn-danger:hover {
+            background: var(--danger-hover);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 2px solid var(--card-border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--text-muted);
+            background: rgba(128, 128, 128, 0.05);
+        }
+
+        /* GİRİŞ SAYFASI (HERO SECTION) */
+        #page-cover {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease, transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+
+            /* Kullanıcı Arayüzünde "Giriş Sayfası" Arka Planı */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.30), rgba(0, 0, 0, 0.30)), url("Metronomtemiz.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+
+
+        #page-cover .content {
+            position: relative;
+            z-index: 2;
+            padding: 2rem;
+            text-align: center;
+            max-width: 750px;
+            width: 90%;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .hero-text-wrapper {
+            animation: slideUpFade 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        #page-cover h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: -1.5px;
+            color: var(--hero-text);
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6), 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        #page-cover p {
+            font-size: 1.35rem;
+            font-weight: 500;
+            opacity: 1;
+            line-height: 1.6;
+            color: var(--hero-subtext);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cover-btns {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            animation: slideUpFade 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .btn-hero {
+            background: var(--hero-btn-bg);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--hero-btn-border);
+            color: var(--hero-btn-text);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            font-size: 1.1rem;
+            justify-content: center;
+            align-items: center;
+            display: flex;
+            padding: 1.2rem 2.2rem;
+            border-radius: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            flex: 1 1 100%;
+            /* Mobilde tam genişlik */
+            min-width: 140px;
+        }
+
+        .btn-hero:hover {
+            transform: translateY(-5px);
+            background: var(--hero-btn-hover);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-hero.primary-action {
+            background: var(--primary);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-hero.primary-action:hover {
+            background: var(--primary-hover);
+        }
+
+        @media (min-width: 640px) {
+            .cover-btns .btn-hero {
+                flex: 0 1 auto;
+                /* Tablet ve masaüstünde içeriğe göre genişlik */
+            }
+        }
+
+        .page-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            /* Zoom in and fade up effect for exiting the cover page */
+            transform: scale(1.1) translateY(-20px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ---------------- METRONOM EGZERSİZ SAYFASI ---------------- */
+        #page-app {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 1rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease 0.4s, visibility 0.8s ease 0.4s, transform 0.8s ease 0.4s;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Metronom Egzersiz Ekranı — body.app-active ile tam ekran arka plan */
+        body.app-active {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.28)), url("Metronomtemiz.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        #page-app.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .app-title {
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .app-title h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+            text-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
+        }
+
+        .app-title p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.92);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+            font-weight: 500;
+        }
+
+        /* Layout Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 860px) {
+            .grid-container {
+                grid-template-columns: 1fr 1fr;
+                align-items: start;
+            }
+
+            .panel-left {
+                grid-column: 1 / 2;
+            }
+
+            .panel-right {
+                grid-column: 2 / 3;
+            }
+
+            .panel-full {
+                grid-column: 1 / 3;
+            }
+        }
+
+        /* Kartlar */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Tempo Slider */
+        .tempo-container {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .tempo-value {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -2px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .tempo-label {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .slider-wrapper {
+            margin: 1.5rem 0;
+            padding: 0 10px;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 12px;
+            background: var(--btn-inactive);
+            border-radius: 6px;
+            outline: none;
+            border: 1px solid var(--card-border);
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 34px;
+            height: 34px;
+            background: var(--primary);
+            border-radius: 50%;
+            cursor: pointer;
+            border: 4px solid var(--card-bg);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.1s;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 34px;
+            height: 34px;
+            background: var(--primary);
+            border-radius: 50%;
+            cursor: pointer;
+            border: 4px solid var(--card-bg);
+        }
+
+        /* Ölçü & Ses Seçimi */
+        .options-row {
+            margin-bottom: 2.5rem;
+        }
+
+        .options-row .label {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            display: block;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .measure-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+        }
+
+        .sound-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .opt-btn {
+            background: var(--btn-inactive);
+            color: var(--btn-inactive-text);
+            border: 2px solid transparent;
+            padding: 0.75rem 0.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            width: 100%;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .opt-btn:hover {
+            background: var(--btn-inactive-hover);
+        }
+
+        .opt-btn.active {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Kontroller */
+        .main-controls {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .main-controls .btn {
+            flex: 1;
+            padding: 1.5rem 1rem;
+            font-size: 1.25rem;
+            min-width: 120px;
+        }
+
+        .icon-btn {
+            font-size: 1.4rem;
+            line-height: 1;
+        }
+
+        /* Görsel Gösterge (Sağ Panel) */
+        .visualizer-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 250px;
+            padding: 2rem;
+            position: relative;
+            background: radial-gradient(circle, var(--card-bg) 0%, transparent 100%);
+        }
+
+        .beat-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: var(--btn-inactive);
+            border: 4px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            font-weight: 800;
+            color: var(--btn-inactive-text);
+            transition: transform 0.05s ease-out, background-color 0.2s, box-shadow 0.2s;
+            z-index: 2;
+        }
+
+        .beat-circle.pulse-first {
+            transform: scale(1.15);
+            background: var(--beat-first-color);
+            color: white;
+            border-color: var(--beat-first-color);
+            box-shadow: 0 0 50px var(--beat-first-color);
+        }
+
+        .beat-circle.pulse-rest {
+            transform: scale(1.1);
+            background: var(--beat-rest-color);
+            color: white;
+            border-color: var(--beat-rest-color);
+            box-shadow: 0 0 30px var(--beat-rest-color);
+        }
+
+        /* Ritim Egzersizleri */
+        .rhythms-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .rhythm-display-box {
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 2px dashed var(--btn-inactive-hover);
+            border-radius: 1rem;
+            padding: 2rem;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .rhythm-text {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-align: center;
+            letter-spacing: 2px;
+            line-height: 1.4;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .rhythm-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .rhythm-list button {
+            background: var(--btn-inactive);
+            color: var(--text-main);
+            border: none;
+            padding: 0.8rem 1.2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+            flex: 1 1 auto;
+        }
+
+        .rhythm-list button:hover {
+            background: var(--btn-inactive-hover);
+            transform: translateY(-2px);
+        }
+
+        .rhythm-list button.active {
+            background: var(--secondary);
+            color: #000;
+        }
+
+        .pedagogy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .pedagogy-card {
+            background: var(--card-bg);
+            border-left: 4px solid var(--secondary);
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            box-shadow: var(--shadow);
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1.5;
+            color: var(--text-main);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .pedagogy-card span {
+            font-size: 1.25rem;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 3rem;
+            text-align: center;
+            padding: 2rem 1rem;
+            border-top: 1px solid var(--card-border);
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            font-size: 1rem;
+            line-height: 1.6;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+        }
+
+        footer p {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Animasyonlar */
+        @keyframes slideUpFade {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Toast Bildirimleri */
+        #toast-container {
+            position: fixed;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: var(--text-main);
+            color: var(--bg-body);
+            padding: 0.8rem 1.6rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px) scale(0.95);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Mobile specific adjustments */
+        @media (max-width: 480px) {
+            #page-cover h1 {
+                font-size: 3.2rem;
+            }
+
+            #page-cover p {
+                font-size: 1.1rem;
+            }
+
+            .tempo-value {
+                font-size: 3.8rem;
+            }
+
+            .beat-circle {
+                width: 150px;
+                height: 150px;
+                font-size: 4rem;
+            }
+
+            .rhythm-text {
+                font-size: 1.6rem;
+            }
+
+            .pedagogy-card {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 1. GİRİŞ SAYFASI (HERO) -->
+    <div id="page-cover">
+        <!-- Giriş ekranı arka planı CSS üzerinden güvenli şekilde eklendi -->
+        <div class="content">
+            <div class="hero-text-wrapper">
+                <h1>Türk Musikisi<br>Ritim Çalışma Alanı</h1>
+                <p>Metronom ile ritim egzersizi yaparak söyleme ve çalma çalışmalarınızı geliştirin.</p>
+            </div>
+            <div class="cover-btns">
+                <button id="btn-sound-init" class="btn-hero" title="Sesi Aç/Kapat">Sesi Aç 🎵</button>
+                <button id="btn-enter" class="btn-hero primary-action">Başla 🚀</button>
+                <button id="btn-theme-cover" class="btn-hero">Gündüz Modu ☀️</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. METRONOM UYGULAMASI (GİZLİ BAŞLAR) -->
+    <div id="page-app">
+
+        <div class="header-top">
+            <button id="btn-back" class="btn btn-outline" style="padding: 0.6rem 1.2rem; font-size: 1rem;">← Giriş
+                Sayfasına Dön</button>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: flex-end;">
+                <button id="btn-sound-app" class="btn btn-outline" style="padding: 0.6rem 1.2rem; font-size: 1rem;">Sesi
+                    Aç 🎵</button>
+                <button id="btn-theme-app" class="btn btn-outline" style="padding: 0.6rem 1.2rem; font-size: 1rem;">Tema
+                    🌗</button>
+            </div>
+        </div>
+
+        <div class="app-title">
+            <h2>Metronom Ritim Egzersizi</h2>
+            <p>Tempo seçin, ölçüyü belirleyin ve ritim egzersizlerini metronom eşliğinde çalışın.</p>
+        </div>
+
+        <div class="grid-container">
+
+            <!-- SOL PANEL: METRONOM KONTROLLERİ -->
+            <div class="panel-left card">
+
+                <div class="tempo-container">
+                    <div class="tempo-label">TEMPO</div>
+                    <div class="tempo-value" id="tempo-val">80</div>
+                    <div class="tempo-label">BPM</div>
+                    <div class="slider-wrapper">
+                        <input type="range" id="tempo-slider" min="40" max="200" value="80">
+                    </div>
+                </div>
+
+                <div class="options-row">
+                    <span class="label">Ölçü Seçimi</span>
+                    <div class="measure-grid" id="measure-selector">
+                        <button class="opt-btn" data-beats="2">2/4</button>
+                        <button class="opt-btn" data-beats="3">3/4</button>
+                        <button class="opt-btn active" data-beats="4">4/4</button>
+                        <button class="opt-btn" data-beats="5">5/8</button>
+                        <button class="opt-btn" data-beats="7">7/8</button>
+                        <button class="opt-btn" data-beats="9">9/8</button>
+                    </div>
+                </div>
+
+                <div class="options-row">
+                    <span class="label">Ses Tipi Seçimi</span>
+                    <div class="sound-grid" id="sound-selector">
+                        <button class="opt-btn active" data-sound="classic">Klasik Tik</button>
+                        <button class="opt-btn" data-sound="faucet">Musluk Damlası</button>
+                        <button class="opt-btn" data-sound="mute">Sessiz</button>
+                    </div>
+                </div>
+
+                <div class="main-controls">
+                    <button id="btn-play" class="btn btn-success"><span class="icon-btn">▶</span> Başlat</button>
+                    <button id="btn-pause" class="btn btn-danger hidden"><span class="icon-btn">⏸</span>
+                        Duraklat</button>
+                    <button id="btn-reset" class="btn btn-outline"><span class="icon-btn">⏹</span> Sıfırla</button>
+                </div>
+
+            </div>
+
+            <!-- SAĞ PANEL: GÖRSEL VE RİTİM EKZERSİZLERİ -->
+            <div class="panel-right">
+
+                <div class="card" style="margin-bottom: 1.5rem;">
+                    <div class="card-title">Vuruş Göstergesi</div>
+                    <div class="visualizer-container">
+                        <div class="beat-circle" id="visualizer-circle">1</div>
+                    </div>
+                </div>
+
+                <div class="card rhythms-container">
+                    <div class="card-title">Ritim Egzersizleri</div>
+
+                    <div class="rhythm-display-box">
+                        <div class="rhythm-text" id="rhythm-display">. . .<br><span
+                                style="font-size:1rem;font-weight:600;color:var(--text-main)">Aşağıdan bir ritim
+                                seçin</span></div>
+                    </div>
+
+                    <div class="rhythm-list" id="rhythm-list">
+                        <button data-rhythm="TA TA TITI TA">TA TA TITI TA</button>
+                        <button data-rhythm="DÜM TEK TEK DÜM">DÜM TEK TEK DÜM</button>
+                        <button data-rhythm="TA TITI TA TITI">TA TITI TA TITI</button>
+                        <button data-rhythm="DÜM DÜM TEK TEK">DÜM DÜM TEK TEK</button>
+                        <button data-rhythm="TAA TA TITI TA">TAA TA TITI TA</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ALT PANEL: PEDAGOJİK NOTLAR -->
+            <div class="panel-full">
+                <div class="app-title" style="margin-top: 1rem; margin-bottom: 0;">
+                    <h3 style="font-size: 1.25rem;">Çalışma İpuçları</h3>
+                </div>
+                <div class="pedagogy-grid">
+                    <div class="pedagogy-card">
+                        <span>🐢</span>
+                        Yavaş tempoda başlayın, hatasız icra ettiğinizde hızı artırın.
+                    </div>
+                    <div class="pedagogy-card">
+                        <span>🎯</span>
+                        İlk vuruşa (kuvvetli vuruş) her zaman ekstra dikkat edin.
+                    </div>
+                    <div class="pedagogy-card">
+                        <span>👏</span>
+                        Önce alkışla ritmi tutturun, sonra ağızla harfleri söyleyin.
+                    </div>
+                    <div class="pedagogy-card">
+                        <span>🎸</span>
+                        Ritmi tam olarak oturttuktan sonra çalgı ile beraber metronoma uymaya çalışın.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <footer>
+            <p>Türk musikisinde ritim, eserlerin karakterini belirleyen en önemli unsurlardan biridir. Metronom ile
+                yapılan düzenli çalışmalar, ritim duygusunun gelişmesine ve icra disiplininin güçlenmesine yardımcı
+                olur.</p>
+        </footer>
+
+    </div>
+
+    <div id="toast-container"></div>
+
+    <!-- JAVASCRIPT KODLARI -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            /* =========================================================
+               GLOBAL DURUM & TEMA & SES AYARLARI
+               ========================================================= */
+            const savedTheme = localStorage.getItem('theme');
+            let isDarkMode = savedTheme === 'dark';
+
+            let soundEnabled = localStorage.getItem('soundEnabled') !== 'false'; // varsayılan true
+
+            const themeBtnCover = document.getElementById('btn-theme-cover');
+            const themeBtnApp = document.getElementById('btn-theme-app');
+            const soundBtnCover = document.getElementById('btn-sound-init');
+            const soundBtnApp = document.getElementById('btn-sound-app');
+            const toastContainer = document.getElementById('toast-container');
+
+            if (isDarkMode) document.documentElement.setAttribute('data-theme', 'dark');
+
+            function updateUISettings() {
+                // Temayı Güncelle
+                if (isDarkMode) {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    themeBtnCover.innerHTML = "Gündüz Modu ☀️";
+                    themeBtnApp.innerHTML = "Gündüz Modu ☀️";
+                } else {
+                    document.documentElement.removeAttribute('data-theme');
+                    themeBtnCover.innerHTML = "Gece Modu 🌙";
+                    themeBtnApp.innerHTML = "Gece Modu 🌙";
+                }
+
+                // Sesi Güncelle
+                if (soundEnabled) {
+                    soundBtnCover.innerHTML = "Sesi Kapat 🔇";
+                    soundBtnApp.innerHTML = "Sesi Kapat 🔇";
+
+                    // App Metronom sayfası butonu renkleri
+                    soundBtnApp.style.borderColor = "var(--success)";
+                    soundBtnApp.style.color = "white";
+                    soundBtnApp.style.background = "var(--success)";
+
+                    // Giriş sayfası Hero butonu renkleri
+                    soundBtnCover.style.borderColor = "rgba(16, 185, 129, 0.5)"; // success transparent
+                    soundBtnCover.style.color = "white";
+                    soundBtnCover.style.background = "rgba(16, 185, 129, 0.4)"; // success transparent
+
+                } else {
+                    soundBtnCover.innerHTML = "Sesi Aç 🎵";
+                    soundBtnApp.innerHTML = "Sesi Aç 🎵";
+
+                    // App Metronom sayfası butonu renkleri
+                    soundBtnApp.style.borderColor = "var(--card-border)";
+                    soundBtnApp.style.color = "var(--text-main)";
+                    soundBtnApp.style.background = "transparent";
+
+                    // Giriş sayfası Hero butonu renkleri sıfırlama (CSS'e döner)
+                    soundBtnCover.style.borderColor = "";
+                    soundBtnCover.style.color = "";
+                    soundBtnCover.style.background = "";
+                }
+            }
+
+            function showToast(message) {
+                const toast = document.createElement('div');
+                toast.className = 'toast';
+                toast.textContent = message;
+                toastContainer.appendChild(toast);
+
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        toast.classList.add('show');
+                    });
+                });
+
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                    setTimeout(() => toast.remove(), 300);
+                }, 2000);
+            }
+
+            function toggleTheme() {
+                isDarkMode = !isDarkMode;
+                localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+                updateUISettings();
+                showToast(isDarkMode ? "Gece modu aktif" : "Gündüz modu aktif");
+            }
+
+            function toggleSound() {
+                soundEnabled = !soundEnabled;
+                localStorage.setItem('soundEnabled', soundEnabled.toString());
+                updateUISettings();
+                showToast(soundEnabled ? "Ses açıldı" : "Ses kapatıldı");
+
+                if (soundEnabled && !audioUnlocked) {
+                    initAudio();
+                }
+            }
+
+            themeBtnCover.addEventListener('click', toggleTheme);
+            themeBtnApp.addEventListener('click', toggleTheme);
+            soundBtnCover.addEventListener('click', toggleSound);
+            soundBtnApp.addEventListener('click', toggleSound);
+
+            updateUISettings(); // İlk yüklemede arayüzü güncelle
+
+
+            /* =========================================================
+               SAYFA GEÇİŞLERİ
+               ========================================================= */
+            const coverPage = document.getElementById('page-cover');
+            const appPage = document.getElementById('page-app');
+            let audioInitialized = false;
+
+            document.getElementById('btn-enter').addEventListener('click', () => {
+                if (soundEnabled && !audioUnlocked) {
+                    initAudio();
+                }
+                coverPage.classList.add('page-hidden');
+                document.body.classList.add('app-active');
+                setTimeout(() => {
+                    window.scrollTo(0, 0);
+                    appPage.classList.add('visible');
+                }, 400); // animasyon süresi kadar bekle
+            });
+
+            document.getElementById('btn-back').addEventListener('click', () => {
+                pauseMetronome(); // geri dönerken müziği durdur
+                appPage.classList.remove('visible');
+                setTimeout(() => {
+                    coverPage.classList.remove('page-hidden');
+                    document.body.classList.remove('app-active');
+                }, 400);
+            });
+
+
+            /* =========================================================
+               WEB AUDIO API & SES MOTORU (BUTON + METRONOM)
+               ========================================================= */
+            let audioCtx = null;
+            let isPlaying = false;
+            let tempo = 80;
+            let beatsPerMeasure = 4;
+            let soundType = 'classic'; // 'classic', 'faucet', 'mute'
+            let audioUnlocked = false;
+
+            // Scheduling Değişkenleri
+            let currentBeatInBar = 0;
+            let nextNoteTime = 0.0;
+            let timerID;
+            const lookahead = 25.0; // Interval ms  
+            const scheduleAheadTime = 0.1; // Sn
+
+            // UI Elemanları Referansları
+            const tempoSlider = document.getElementById('tempo-slider');
+            const tempoValText = document.getElementById('tempo-val');
+            const btnPlay = document.getElementById('btn-play');
+            const btnPause = document.getElementById('btn-pause');
+            const btnReset = document.getElementById('btn-reset');
+            const visualCircle = document.getElementById('visualizer-circle');
+
+            function initAudio() {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume().then(() => {
+                        audioUnlocked = true;
+                    });
+                } else {
+                    audioUnlocked = true;
+                }
+                audioInitialized = true;
+            }
+
+            // --- ARAYÜZ (UI) BUTON SES SİSTEMİ ---
+            // Bu ses sadece butonlara tıklandığında (Başla, Tema, Ölçü seçimi vb.) çalacak
+            // Kısa, yumuşak, dikkat dağıtmayan "tap/tık" hissi (düşük ses)
+            function playUIButtonSound() {
+                if (!soundEnabled || !audioCtx || !audioUnlocked) return;
+
+                const osc = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+
+                osc.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+
+                // UI için kısa, net, dikkati dağıtmayan pop/click sesi (triangle dalgası)
+                osc.type = 'triangle';
+
+                const time = audioCtx.currentTime;
+
+                // Çok kısa ve yüksek pitchten düşüş (net bir UI click hissi)
+                osc.frequency.setValueAtTime(1200, time);
+                osc.frequency.exponentialRampToValueAtTime(600, time + 0.02);
+
+                // Oldukça düşük ses seviyesi, metronomu ezmesin
+                gainNode.gain.setValueAtTime(0.04, time);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, time + 0.02);
+
+                osc.start(time);
+                osc.stop(time + 0.03);
+            }
+
+            // Sayfadaki tüm butonlara global UI sesini ekleyelim
+            document.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (!audioUnlocked) {
+                        initAudio();
+                    }
+                    playUIButtonSound();
+                });
+            });
+
+            // --- METRONOM VURUŞ SESİ ÜRETİCİ ---
+            function playClassicTick(time, isAccent) {
+                const osc = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                osc.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+
+                // Keskin ve belirgin metronom sesi
+                osc.type = 'square';
+                const freq = isAccent ? 1200 : 800;
+
+                // UI pop sesinden çok daha tok ve yavaş sönen (ancak yine ritmik) bir yapı
+                osc.frequency.setValueAtTime(freq, time);
+                osc.frequency.exponentialRampToValueAtTime(0.001, time + 0.05);
+
+                // Orta-üst ses seviyesi (metronom her zaman UI'den belirgin olmalı)
+                gainNode.gain.setValueAtTime(isAccent ? 0.7 : 0.4, time);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, time + 0.05);
+
+                osc.start(time);
+                osc.stop(time + 0.06);
+            }
+
+            function playWaterDropTick(time, isAccent) {
+                const osc = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                osc.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+
+                // Yumuşak ama ritmik musluk damlaması
+                osc.type = 'sine';
+                const startFreq = isAccent ? 1000 : 600;
+
+                osc.frequency.setValueAtTime(startFreq, time);
+                osc.frequency.exponentialRampToValueAtTime(100, time + 0.06);
+
+                gainNode.gain.setValueAtTime(isAccent ? 0.8 : 0.5, time);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, time + 0.06);
+
+                osc.start(time);
+                osc.stop(time + 0.1);
+            }
+
+            // Bu ses ritim egzersizi sırasındaki vuruşlar için çalışır
+            // Daha belirgin ve ritmik (UI sesinden farklıdır)
+            function playMetronomeTick(time, isAccent) {
+                if (!soundEnabled || soundType === 'mute' || !audioCtx) return;
+
+                if (soundType === 'classic') {
+                    playClassicTick(time, isAccent);
+                } else if (soundType === 'faucet') {
+                    playWaterDropTick(time, isAccent);
+                }
+            }
+
+            // Görsel İşaretleyici
+            function triggerVisual(beatNumber) {
+                const isFirstBeat = (beatNumber === 0);
+                const displayNum = beatNumber + 1;
+
+                visualCircle.textContent = displayNum;
+
+                // Animasyon resetleme
+                visualCircle.classList.remove('pulse-first', 'pulse-rest');
+                void visualCircle.offsetWidth; // trigger reflow
+
+                if (isFirstBeat) {
+                    visualCircle.classList.add('pulse-first');
+                } else {
+                    visualCircle.classList.add('pulse-rest');
+                }
+
+                // Kısa süre sonra kaldır (sönümlenme)
+                setTimeout(() => {
+                    visualCircle.classList.remove('pulse-first', 'pulse-rest');
+                }, 150);
+            }
+
+            // Zamanlayıcı Döngüsü
+            function nextNote() {
+                const secondsPerBeat = 60.0 / tempo;
+                nextNoteTime += secondsPerBeat;
+                currentBeatInBar = (currentBeatInBar + 1) % beatsPerMeasure;
+            }
+
+            function scheduleNote(beatNumber, time) {
+                const isAccent = (beatNumber === 0);
+                playMetronomeTick(time, isAccent);
+
+                // Görsel güncelleme JS thread'de olur, zamana yakın tetiklemek için setTimeout
+                const delay = time - audioCtx.currentTime;
+                setTimeout(() => {
+                    triggerVisual(beatNumber);
+                }, Math.max(0, delay * 1000));
+            }
+
+            function scheduler() {
+                while (nextNoteTime < audioCtx.currentTime + scheduleAheadTime) {
+                    scheduleNote(currentBeatInBar, nextNoteTime);
+                    nextNote();
+                }
+                timerID = setTimeout(scheduler, lookahead);
+            }
+
+            // Oynatma Kontrolleri İşlevleri
+            function startMetronome() {
+                if (!audioInitialized) initAudio();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                if (!isPlaying) {
+                    isPlaying = true;
+                    btnPlay.classList.add('hidden');
+                    btnPause.classList.remove('hidden');
+                    currentBeatInBar = 0;
+                    nextNoteTime = audioCtx.currentTime + 0.05;
+                    scheduler();
+                }
+            }
+
+            function pauseMetronome() {
+                isPlaying = false;
+                clearTimeout(timerID);
+                btnPause.classList.add('hidden');
+                btnPlay.classList.remove('hidden');
+            }
+
+            function resetMetronome() {
+                pauseMetronome();
+                currentBeatInBar = 0;
+                visualCircle.textContent = "1";
+                visualCircle.classList.remove('pulse-first', 'pulse-rest');
+            }
+
+
+            /* =========================================================
+               UI EVENT LİSTENERS & BAĞLAMALAR
+               ========================================================= */
+
+            // Oynatma Butonları
+            btnPlay.addEventListener('click', startMetronome);
+            btnPause.addEventListener('click', pauseMetronome);
+            btnReset.addEventListener('click', resetMetronome);
+
+            // Tempo Slider
+            tempoSlider.addEventListener('input', (e) => {
+                tempo = parseInt(e.target.value);
+                tempoValText.textContent = tempo;
+            });
+
+            // Ölçü Seçimi
+            const measureBtns = document.querySelectorAll('#measure-selector .opt-btn');
+            measureBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    measureBtns.forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    beatsPerMeasure = parseInt(e.target.getAttribute('data-beats'));
+                    currentBeatInBar = 0;
+                    visualCircle.textContent = "1";
+                });
+            });
+
+            // Ses Seçimi
+            const soundBtns = document.querySelectorAll('#sound-selector .opt-btn');
+            soundBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    soundBtns.forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    soundType = e.target.getAttribute('data-sound');
+                });
+            });
+
+            // Ritim Egzersizleri
+            const rhythmDisplay = document.getElementById('rhythm-display');
+            const rhythmBtns = document.querySelectorAll('#rhythm-list button');
+
+            rhythmBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    // Buton durumu
+                    rhythmBtns.forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+
+                    // Display metni
+                    const rhythmText = e.target.getAttribute('data-rhythm');
+                    rhythmDisplay.textContent = rhythmText;
+
+                    // Küçük bir scale animasyonu
+                    rhythmDisplay.style.transform = "scale(1.05)";
+                    setTimeout(() => rhythmDisplay.style.transform = "scale(1)", 200);
+                });
+            });
+
+        });
+    </script>
+</body>
+
+</html>
